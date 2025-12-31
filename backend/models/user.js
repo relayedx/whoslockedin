@@ -2,50 +2,48 @@ const mongoose = require('mongoose');
 
 const userSchema = new mongoose.Schema({
     name: {
-      type: String,
-      required: [true, 'Please add a name'],
-      trim: true
+        type: String,
+        required: [true, 'Please add a name'],
+        trim: true
     },
     email: {
-      type: String,
-      required: [true, 'Please add an email'],
-      unique: true,
-      lowercase: true,
-      trim: true,
-      match: [/^\S+@\S+\.\S+$/, 'Please add a valid email']
+        type: String,
+        required: [true, 'Please add an email'],
+        unique: true,
+        lowercase: true,
+        trim: true,
+        match: [/^\S+@\S+\.\S+$/, 'Please add a valid email']
     },
     password: {
-      type: String,
-      required: [true, 'Please add a password'],
-      minlength: 6,
-      select: false // Don't return password in queries by default
+        type: String,
+        required: [true, 'Please add a password'],
+        minlength: 6,
+        select: false // Don't return password in queries by default
     },
     currentStreak: {
-      type: Number,
-      default: 0
+        type: Number,
+        default: 0
     },
     longestStreak: {
-      type: Number,
-      default: 0
+        type: Number,
+        default: 0
     },
     lastGymDay: {
-      type: Date,
-      default: null
+        type: Date,
+        default: null
     },
     gymDays: [{
-      date: {
+        date: {
         type: Date,
         required: true
-      }
+        }
     }],
     groups: [{
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'Group'
-    }]
-  }, {
-    timestamps: true // Adds createdAt and updatedAt automatically
-});
-  
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Group'
+    }],
+}, {timestamps: true }); // Adds createdAt and updatedAt automatically
+
 module.exports = mongoose.model('User', userSchema)
 
 
