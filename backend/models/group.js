@@ -24,3 +24,14 @@ const groupSchema = new mongoose.Schema({
     }],
     UserHighestSreak: mongoose.Schema.Types.ObjectId
 }, {timestamps: true}); // Adds createdAt and updatedAt automatically
+
+groupSchema.pre('save', async function(next) {
+    if (!this.isNew) {
+      return next();
+    }
+    
+    // We'll set join code in the controller when we have the creator's username
+    next();
+});
+
+module.exports = mongoose.model('Group', groupSchema);
