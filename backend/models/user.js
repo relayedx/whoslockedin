@@ -36,6 +36,10 @@ const userSchema = new mongoose.Schema({
         date: {
         type: Date,
         required: true
+        }, 
+        count: {
+            type: Number,
+            min: 0
         }
     }],
     groups: [{
