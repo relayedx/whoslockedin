@@ -21,8 +21,7 @@ const groupSchema = new mongoose.Schema({
     members: [{
         type: mongoose.Schema.Types.ObjectId,
         ref: 'User'
-    }],
-    UserHighestSreak: mongoose.Schema.Types.ObjectId
+    }]
 }, {timestamps: true}); // Adds createdAt and updatedAt automatically
 
 groupSchema.pre('save', async function(next) {
