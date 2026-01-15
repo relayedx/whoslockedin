@@ -51,7 +51,7 @@ const login = async (req, res) => {
 
         // check if email & password are provided
         if (!email || !password) {
-            return res.status(400).json({error: 'please provide email AND password'});
+            return res.status(400).json({error: 'please provide email and password'});
         }
         
         // find user by email but include password
