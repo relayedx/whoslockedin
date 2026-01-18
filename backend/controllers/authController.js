@@ -17,7 +17,7 @@ const signup = async (req, res) => {
 
         const userExist = await User.findOne({ email });
         if (userExist) {
-            return res.status(400).json({ error: 'User already exists!' })
+            return res.status(400).json({ error: 'user already exists!' })
         }
 
         const user = await User.create({
@@ -34,7 +34,7 @@ const signup = async (req, res) => {
               token: generateToken(user._id)
             });
         } else {
-            res.status(400).json({ error: 'Invalid user data' });
+            res.status(400).json({ error: 'invalid user data' });
         }
         
     } catch (error) {
