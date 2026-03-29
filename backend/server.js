@@ -15,7 +15,7 @@ app.use(express.json());
 // routes
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/workouts', require('./routes/workouts'));
-
+app.use('/api/workouts/:workoutId/exercises', require('./routes/exercises'));
 
 
 // 

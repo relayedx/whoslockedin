@@ -42,8 +42,8 @@ const addExercise = async (req, res) => {
 // @route     PUT /api/workouts/:workoutId/exercises/:exerciseId
 // @access   Private
 const updateExercise = async (req, res) => {
-    // find workout
     try {
+        // find workout
         const workout = await Workout.findById({ 
             user: req.params.id,
             id_: req.params.workoutId
@@ -54,7 +54,7 @@ const updateExercise = async (req, res) => {
             return res.status(404).json({ error: 'workout not found' });
         }
 
-        // get exercise to update from req
+        // find exercise to update from req
         const exercise = workout.exercises.id(req.params.exerciseId);
 
         // validate exercise

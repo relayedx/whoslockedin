@@ -10,8 +10,8 @@ const { protect } = require('../middleware/auth');
 router.use(protect);
 
 router.route('/')
-    .get('/', getWorkouts)
-    .post('/', createWorkout);
+    .get(getWorkouts)
+    .post(createWorkout);
 
 router.route('/:id')
     .get(getWorkout)

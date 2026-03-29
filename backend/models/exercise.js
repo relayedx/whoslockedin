@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 
-const exerciseSchema = new mongoose.schema({
+const exerciseSchema = new mongoose.Schema({
     name: {
         type: String,
         required: [true, 'add exercise name, Ex: "Bicep Curls"...']
@@ -30,3 +30,18 @@ const exerciseSchema = new mongoose.schema({
 });
 
 module.exports = exerciseSchema;
+
+/*
+{
+    _id: "69654bd561e508a24d"
+    workoutName: 'Back & Biceps',
+    exercises: [{
+        name: 'Bicep Curl', 
+        weight: 25, 
+        sets: 3, 
+        currentReps: 5, 
+        maxReps: 8 
+    }
+    ]
+}
+*/

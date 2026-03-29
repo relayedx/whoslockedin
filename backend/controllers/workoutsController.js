@@ -1,4 +1,4 @@
-const Workout = require('../models/workouts');
+const Workout = require('../models/workout');
 
 // @desc    Create new workout
 // @route   POST /api/workouts
@@ -23,7 +23,6 @@ const createWorkout = async (req, res) => {
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
-    
 };
 
 // @desc    Get all workouts
@@ -47,7 +46,7 @@ const getWorkout = async (req, res) => {
     // get requested workout
     try {
         const workout = await Workout.findOne({
-            id_: req.params.id,
+            _id: req.params.id,
             user: req.user.id
         })
 
@@ -99,7 +98,7 @@ const deleteWorkout = async (req, res) => {
     try {
         // find workout to delete
         const workout = await Workout.findOne({
-            id_: req.params.id,
+            _id: req.params.id,
             user: req.user.id
         });
 
@@ -109,7 +108,7 @@ const deleteWorkout = async (req, res) => {
         }
 
         // find and delete
-        await findByIdAndDelete(req.params.id);
+        await Workout.findByIdAndDelete(req.params.id);
 
         res.json({message: 'workout deleted successfully', id: req.params.id})
 
