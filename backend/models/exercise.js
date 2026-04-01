@@ -30,18 +30,3 @@ const exerciseSchema = new mongoose.Schema({
 });
 
 module.exports = exerciseSchema;
-
-/*
-{
-    _id: "69654bd561e508a24d"
-    workoutName: 'Back & Biceps',
-    exercises: [{
-        name: 'Bicep Curl', 
-        weight: 25, 
-        sets: 3, 
-        currentReps: 5, 
-        maxReps: 8 
-    }
-    ]
-}
-*/

@@ -28,3 +28,6 @@ const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
 });
+
+// chest and triceps workout id: 69cc8b37f2c0c3724b8fe03e
+// bicep curl exercise id: 69cc8b37f2c0c3724b8fe03f
