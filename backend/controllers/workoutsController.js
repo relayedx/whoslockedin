@@ -31,7 +31,9 @@ const createWorkout = async (req, res) => {
 const getWorkouts = async (req, res) => {
     // get all workouts from user
     try {
-        const workouts = await Workout.find({ user: req.user.id }).sort({ createdAt: -1 }); // sort for LIFO
+        const workouts = await Workout.find({ 
+            user: req.user.id 
+        }).sort({ createdAt: -1 }); // sort for LIFO
 
         res.json(workouts);
     } catch (error) {
@@ -46,7 +48,7 @@ const getWorkout = async (req, res) => {
     // get requested workout
     try {
         const workout = await Workout.findOne({
-            _id: req.params.id,
+            _id: req.params.workoutId,
             user: req.user.id
         })
 
@@ -72,7 +74,7 @@ const updateWorkoutName = async (req, res) => {
 
         // find requested WorkoutName to update 
         const workout = await Workout.findOne({
-            _id: req.params.id,
+            _id: req.params.workoutId,
             user: req.user.id
         });
 
@@ -98,7 +100,7 @@ const deleteWorkout = async (req, res) => {
     try {
         // find workout to delete
         const workout = await Workout.findOne({
-            _id: req.params.id,
+            _id: req.params.workoutId,
             user: req.user.id
         });
 
@@ -108,9 +110,9 @@ const deleteWorkout = async (req, res) => {
         }
 
         // find and delete
-        await Workout.findByIdAndDelete(req.params.id);
+        await Workout.findByIdAndDelete(req.params.workoutId);
 
-        res.json({message: 'workout deleted successfully', id: req.params.id})
+        res.json({message: 'workout deleted successfully', _id: req.params.workoutId})
 
     } catch (error) {
         res.status(500).json({ error: error.message });

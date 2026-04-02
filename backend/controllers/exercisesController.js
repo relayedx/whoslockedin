@@ -15,7 +15,7 @@ const addExercise = async (req, res) => {
         // find workout that we want to add exercise to
         const workout = await Workout.findOne({ 
             user: req.user.id, 
-            id_: req.params.workoutId  
+            _id: req.params.workoutId  
         });
 
         if (!workout) {
@@ -44,9 +44,9 @@ const addExercise = async (req, res) => {
 const updateExercise = async (req, res) => {
     try {
         // find workout
-        const workout = await Workout.findById({ 
-            user: req.params.id,
-            id_: req.params.workoutId
+        const workout = await Workout.findOne({ 
+            user: req.user.id,
+            _id: req.params.workoutId
         });
         
         // validate workout
@@ -71,22 +71,22 @@ const updateExercise = async (req, res) => {
 
         // save and respond with workout
         await workout.save();
-        res.json(workout);
+        return res.json(workout);
     } catch (error) {
         return res.status(500).json({ error: error.message })
     }
 };
 
 // @desc    Delete exercise
-// @route   DELETE /api/workouts/:workoutId/exercises/:exercisesId
+// @route   DELETE /api/workouts/:workoutId/exercises/:exerciseId
 // @access Private
 
 const deleteExercise = async (req, res) => {
     try {
         // find workout that exercise is embedded in
-        const workout = await Workout.findById({
+        const workout = await Workout.findOne({
             user: req.user.id,
-            id_: req.params.workoutId
+            _id: req.params.workoutId
         });
 
         // validate
@@ -95,8 +95,8 @@ const deleteExercise = async (req, res) => {
         }
 
         // find exercise to delete & delete
-        workout.exercises.id(req.params.exerciseId).remove();
-
+        const exercise = workout.exercises.findById(req.params.exerciseId);
+        await exercise.remove();
         await workout.save();
         res.json({message: 'exercise deleted', workout});
     } catch (error) {
