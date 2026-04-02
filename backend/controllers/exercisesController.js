@@ -95,10 +95,10 @@ const deleteExercise = async (req, res) => {
         }
 
         // find exercise to delete & delete
-        const exercise = workout.exercises.findById(req.params.exerciseId);
-        await exercise.remove();
+        const exercise = workout.exercises.id(req.params.exerciseId);
+        exercise.deleteOne();
         await workout.save();
-        res.json({message: 'exercise deleted', workout});
+        return res.json({message: 'exercise deleted', workout});
     } catch (error) {
         return res.status(500).json({ error: error.message });
     }
